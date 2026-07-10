@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>File Server</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+    }
+
+    header {
+      background: #1e293b;
+      color: white;
+      padding: 15px 25px;
+      font-size: 20px;
+    }
+
+    .path {
+      padding: 15px 25px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .container {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .name {
+      font-weight: bold;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+
+    .actions a {
+      display: inline-block;
+      margin-right: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      color: white;
+      background: #2563eb;
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    .actions a.folder {
+      background: #059669;
+    }
+
+    .actions a.download {
+      background: #dc2626;
+    }
+
+    .back {
+      margin: 15px 25px;
+    }
+
+    .back a {
+      text-decoration: none;
+      color: #2563eb;
+      font-weight: bold;
+    }
+.logout-btn {
+  float: right;
+  background: #dc2626;
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.logout-btn:hover {
+  background: #b91c1c;
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  Techashaala File Sharing Server
+    <a href="/logout" class="logout-btn">Logout</a>
+</header>
+
+<div class="path">
+  Current Folder: /{{ current }}
+</div>
+
+{% if current %}
+<div class="back">
+  <a href="/browse/{{ current.rsplit('/',1)[0] }}">⬅ Back</a>
+</div>
+{% endif %}
+
+<div class="container">
+
+  {% for item in items %}
+    <div class="card">
+
+      {% if item.is_dir %}
+        <div class="icon">📁</div>
+        <div class="name">{{ item.name }}</div>
+
+        <div class="actions">
+          <a class="folder" href="/browse/{{ item.path }}">Open</a>
+          <a class="download" href="/download-folder/{{ item.path }}">Download</a>
+        </div>
+
+      {% else %}
+        <div class="icon">📄</div>
+        <div class="name">{{ item.name }}</div>
+
+        <div class="actions">
+          <a class="download" href="/download/{{ item.path }}">Download</a>
+        </div>
+      {% endif %}
+
+    </div>
+  {% endfor %}
+
+</div>
+
+</body>
+</html>
